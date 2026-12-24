@@ -12,10 +12,11 @@ course: ENG 03
 # Leave empty to hide it. Example: https://github.com/your-name/your-repo
 repo_url: ""
 
-# Leave baseurl empty. The GitHub Actions workflow sets it automatically
-# when deploying to https://<user>.github.io/<repo>/.
-url: https://blhuynh729.github.io
-baseurl: "/ENG03_new_site"
+# Where the site lives: https://blhuynh729.github.io/eng03_new_site/
+# baseurl must match the GitHub repository name exactly, including upper and
+# lower case (GitHub Pages addresses are case-sensitive).
+baseurl: "/eng03_new_site"
+url: "https://blhuynh729.github.io"
 
 # ---------------------------------------------------------------
 # Build settings

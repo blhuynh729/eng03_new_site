@@ -108,13 +108,14 @@ bundle install
 bundle exec jekyll serve --livereload
 ```
 
-Then open <http://localhost:4000>.
+Then open <http://localhost:4000/eng03_new_site/> (the path comes from `baseurl` in `_config.yml`).
 
 ## Publishing on GitHub Pages
 
 1. Push this repository to GitHub.
 2. In the repo, go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
-3. Every push to `main` now builds and deploys the site (see [`.github/workflows/pages.yml`](.github/workflows/pages.yml)). The site's base URL is set automatically.
+3. Every push to `main` or `UCD-Branch-copy` now builds and deploys the site (see [`.github/workflows/pages.yml`](.github/workflows/pages.yml)).
+4. If you rename the repository, change `baseurl` in [`_config.yml`](_config.yml) to match its name exactly, including upper and lower case.
 
 Optionally, set `repo_url` in [`_config.yml`](_config.yml) to show a GitHub link in the header and an **Edit this page** link on each component.
 

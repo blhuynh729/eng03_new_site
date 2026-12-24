@@ -1,10 +1,12 @@
 # Builds the Jekyll site and publishes it to GitHub Pages.
 # In the repo: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# "Deploy from a branch" does not work for this site: GitHub's built-in builder
+# can't compile the Sass (@use) and skips the plugin in _plugins/.
 name: Deploy site to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, UCD-Branch-copy]
   workflow_dispatch:
 
 permissions:
