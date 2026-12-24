@@ -14,8 +14,8 @@ repo_url: ""
 
 # Leave baseurl empty. The GitHub Actions workflow sets it automatically
 # when deploying to https://<user>.github.io/<repo>/.
-baseurl: ""
-url: ""
+url: https://blhuynh729.github.io
+baseurl: "/ENG03_new_site"
 
 # ---------------------------------------------------------------
 # Build settings
