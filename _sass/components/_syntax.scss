@@ -1,35 +1,85 @@
-// Rouge syntax colors (dark, inspired by One Dark).
+// Rouge syntax colors, Arduino IDE style, from the original course site:
+// its light palette on white code blocks, its brighter palette in dark mode.
 // Arduino built-ins come from _plugins/arduino_lexer.rb: functions → .nb, constants → .no
 
+@mixin syntax-colors($keyword, $type, $function, $string, $number, $comment, $operator, $name) {
+  .c, .c1, .cm, .cs, .cd, .ch { color: $comment; font-style: italic; }
+  .cp { color: $keyword; }
+  .cpf { color: $string; font-style: normal; }
+
+  // Keywords: void, if, for, while, return
+  .k, .kd, .kn, .kp, .kr, .kv { color: $keyword; }
+  // Types: int, float, long, boolean
+  .kt { color: $type; }
+  .kc { color: $number; }
+
+  // Strings
+  .s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss { color: $string; }
+
+  // Numbers
+  .m, .mi, .mf, .mh, .mo, .mb, .mx, .il { color: $number; }
+
+  // Functions and Arduino built-ins
+  .nf, .fm, .nb, .bp { color: $function; }
+  // Constants: HIGH, LOW, INPUT, OUTPUT
+  .no { color: $number; font-weight: 500; }
+  .nc, .nn, .nt { color: $type; }
+  .na { color: $number; }
+  .nl { color: $function; }
+  .n, .nx, .nv, .vi, .vg { color: $name; }
+
+  .o, .ow { color: $operator; }
+  .p { color: var(--code-text); }
+
+  .gi { color: $type; }
+}
+
 .highlight {
-  .c, .c1, .cm, .cs, .cd, .ch { color: #6b7a90; font-style: italic; }
-  .cp, .cpf { color: #c678dd; }
-  .cpf { color: #98c379; font-style: normal; }
+  // Light: the original's palette; teal and orange are a shade darker so they
+  // stay readable (4.5:1) on white
+  @include syntax-colors(
+    $keyword: #0057ae,
+    $type: #00797d,
+    $function: #c24e00,
+    $string: #00797d,
+    $number: #006699,
+    $comment: #6a737d,
+    $operator: #5f5f5f,
+    $name: #212f4b
+  );
 
-  .k, .kd, .kn, .kp, .kr, .kv { color: #c678dd; }
-  .kt { color: #e5c07b; }
-  .kc { color: #d19a66; }
-
-  .s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss { color: #98c379; }
-  .se { color: #56b6c2; }
-
-  .m, .mi, .mf, .mh, .mo, .mb, .mx, .il { color: #d19a66; }
-
-  .nf, .fm { color: #61afef; }
-  .nb, .bp { color: #f0a35e; }
-  .no { color: #4fc1ff; font-weight: 500; }
-  .nc, .nn, .nt { color: #e5c07b; }
-  .na { color: #d19a66; }
-  .nl { color: #e06c75; }
-  .n, .nx, .nv, .vi, .vg { color: var(--code-text); }
-
-  .o, .ow { color: #56b6c2; }
-  .p { color: #9aa5b6; }
-
-  .gd { color: #e06c75; }
-  .gi { color: #98c379; }
+  .k, .kd, .kn, .kp, .kr, .kv { font-weight: 600; }
+  .gd { color: #b42318; }
   .ge { font-style: italic; }
   .gs { font-weight: 600; }
-
   .err { color: inherit; background: none; }
+}
+
+@mixin dark-syntax {
+  .highlight {
+    // Comments slightly lighter than the original #8b949e to reach 4.5:1
+    @include syntax-colors(
+      $keyword: #5b9eff,
+      $type: #56d6db,
+      $function: #ff8c42,
+      $string: #56d6db,
+      $number: #6cb6ff,
+      $comment: #9aa1a9,
+      $operator: #b0b0b0,
+      $name: var(--code-text)
+    );
+
+    .k, .kd, .kn, .kp, .kr, .kv { font-weight: 400; }
+    .gd { color: #ff7b72; }
+  }
+}
+
+:root[data-theme="dark"] {
+  @include dark-syntax;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark-syntax;
+  }
 }

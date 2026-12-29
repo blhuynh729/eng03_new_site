@@ -1,63 +1,59 @@
-@use "../abstracts/mixins" as *;
-
 // "On this page" rail with a sliding active marker (assets/js/modules/toc.js)
+// Shown or hidden by the panel width (see .component-body in _sass/layout/_docs.scss)
 .toc {
   position: sticky;
   top: calc(var(--header-h) + 32px);
-
-  @include down($bp-lg) {
-    display: none;
-  }
 }
 
 .toc__title {
   margin-bottom: 12px;
   color: var(--text-subtle);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .toc__nav {
   position: relative;
   display: grid;
-  border-left: 1px solid var(--border);
+  border-left: 2px solid transparent;
 
-  // Sliding marker
+  // Sliding marker (blue in light mode, gold in dark mode, like the original)
   &::before {
     content: "";
     position: absolute;
-    left: -1px;
+    left: -2px;
     top: 0;
     width: 2px;
     height: var(--marker-h, 0);
     border-radius: 2px;
-    background: var(--accent, var(--brand));
+    background: var(--brand);
     transform: translateY(var(--marker-y, 0));
     transition: transform 380ms var(--ease-out), height 380ms var(--ease-out);
   }
 }
 
 .toc__link {
-  padding: 6px 0 6px 16px;
-  color: var(--text-muted);
-  font-size: 0.87rem;
+  padding: 4px 0 4px 12px;
+  color: var(--text-subtle);
+  font-size: 0.9rem;
+  line-height: 1.5;
   transition: color var(--dur-fast) ease;
 
   &:hover {
-    color: var(--text);
+    color: var(--link);
   }
 
   &.is-active {
-    color: var(--text);
-    font-weight: 600;
+    color: var(--link);
+    font-weight: 500;
   }
 }
 
 .toc__link--sub {
-  padding-left: 28px;
-  font-size: 0.83rem;
+  padding-left: 24px;
+  font-size: 0.85rem;
 }
 
 .toc__edit {
@@ -67,6 +63,6 @@
   font-size: 0.82rem;
 
   &:hover {
-    color: var(--accent, var(--brand));
+    color: var(--accent-ink, var(--brand));
   }
 }

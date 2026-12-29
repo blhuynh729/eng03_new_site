@@ -8,8 +8,8 @@
 <title>{{ page_title }}</title>
 <meta name="description" content="{{ page.summary | default: page.description | default: site.description | strip_html | strip_newlines | escape }}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0a0e14">
-<link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+<meta name="theme-color" content="#022851">
+<link rel="icon" href="{{ '/assets/images/favicon.ico' | relative_url }}" sizes="any">
 
 <script>
   /* Runs before paint: enables JS-only styles and applies the saved theme to avoid a flash */
@@ -21,10 +21,16 @@
     if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
     else theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     root.dataset.themeResolved = theme;
+    /* Sidebar width and collapsed state (desktop), saved by assets/js/modules/sidebar.js */
+    try {
+      var width = parseInt(localStorage.getItem('sidebar-width'), 10);
+      if (width >= 220 && width <= 560) root.style.setProperty('--sidebar-w', width + 'px');
+      if (localStorage.getItem('sidebar-collapsed') === '1') root.dataset.sidebar = 'collapsed';
+    } catch (e) {}
   })();
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
