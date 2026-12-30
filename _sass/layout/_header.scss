@@ -124,6 +124,12 @@
     flex-shrink: 0;
   }
 
+  // Desktop: left edge lines up with the page content (the logo area is as
+  // wide as the sidebar, and 16px gap + this margin = the content's padding)
+  @include up($bp-md) {
+    margin-left: calc(var(--gutter) - 16px);
+  }
+
   @include down($bp-md) {
     flex: 0 0 auto;
     width: 40px;

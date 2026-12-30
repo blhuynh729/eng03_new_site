@@ -159,11 +159,13 @@ p {
   }
 
   // Pin tables (e.g. "Sensor pin → Arduino pin")
-  // Block + fit-content: hugs narrow tables, scrolls wide ones sideways
+  // Block + fit-content: hugs narrow tables, scrolls wide ones sideways;
+  // centered in its section
   table {
     display: block;
     width: fit-content;
     max-width: 100%;
+    margin-inline: auto;
     overflow-x: auto;
     border: 1px solid var(--border);
     border-radius: 10px;

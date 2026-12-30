@@ -29,19 +29,22 @@
   margin-inline: auto;
 }
 
-// Plain white frame with a thin border and soft shadow, like the original site
+// Rounded frame with the original site's image shadow (down and to the right).
+// No border, and the white backing sits on the image itself (for transparent
+// PNGs): a white frame behind the image peeked out as a thin white line at
+// the edges when the size landed between screen pixels.
 .figure__frame {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: #ffffff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  box-shadow: var(--figure-shadow);
 
   img {
+    display: block;
     width: 100%;
     margin: 0 auto;
     border-radius: 0;
+    background: #ffffff;
     transition: transform 600ms var(--ease-out);
   }
 }
