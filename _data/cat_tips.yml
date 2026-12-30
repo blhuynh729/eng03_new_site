@@ -24,7 +24,6 @@
   mesh. Trust me, I tried to sit on one.
 /components/environmental-sensing/atmosphere/dust-sensor/: >-
   Keep the sensor's hole clear and out of bright light, and average lots of readings.
-  Also, please don't measure how much I shed. It's a lot.
 
 # ---------------- Optical ----------------
 /components/environmental-sensing/optical/photoresistor/: >-
@@ -34,7 +33,7 @@
   sunbeams indoors, but your readings won't.
 /components/environmental-sensing/optical/rgb-color-sensor/: >-
   Hold objects about 5 mm from the sensor and shade it from room lights. Colors look
-  different under every lamp, just like my fur.
+  different under every lamp.
 
 # ---------------- Acoustic ----------------
 /components/environmental-sensing/acoustic/microphone/: >-
@@ -44,13 +43,12 @@
 # ---------------- Liquid and Soil ----------------
 /components/environmental-sensing/liquid-and-soil/rain-sensor/: >-
   Power the rain sensor from a digital pin and switch it on only when you take a
-  reading. Water plus constant current eats the traces. Water ruins everything.
+  reading. Water plus constant current eats the traces. 
 /components/environmental-sensing/liquid-and-soil/soil-moisture/: >-
   Calibrate in the soil you'll actually use. Potting mix, sand, and the litter box
-  all read differently. (Please don't test the litter box.)
+  all read differently. 
 /components/environmental-sensing/liquid-and-soil/water-level/: >-
   Only the striped part goes in the water. Keep the pins and components dry.
-  Nobody likes wet feet.
 /components/environmental-sensing/liquid-and-soil/flow-sensor/: >-
   Count pulses with `attachInterrupt()` on pin 2 or 3. A slow `loop()` misses pulses
   the way I miss the laser dot.
@@ -59,12 +57,12 @@
   plain water, so a low ppm doesn't mean it's safe to drink.
 /components/environmental-sensing/liquid-and-soil/submersible-temperature/: >-
   Reading **−127 °C**? That means the sensor wasn't found. Check the 4.7 kΩ pull-up
-  resistor. Nothing is that cold, not even the kitchen floor in winter.
+  resistor. 
 
 # ---------------- Proximity and Presence ----------------
 /components/motion-and-position/proximity-and-presence/ultrasonic-sensor/: >-
   Soft things like blankets, foam, and fluffy cats absorb the sound, so the sensor
-  may not see them. I'm basically invisible.
+  may not see them. 
 /components/motion-and-position/proximity-and-presence/force-sensor/: >-
   Don't solder straight onto the FSR's tabs; the plastic melts. Use a breadboard or a
   crimp connector. Then sit on it to test. That's what I'd do.
@@ -74,22 +72,20 @@
   Give the PIR a full minute to warm up before trusting it. It only sees *motion*,
   so if I stay perfectly still... I'm not there.
 /components/motion-and-position/motion-detection/vibration-sensor/: >-
-  Tape the disc firmly to whatever you're monitoring. A loose sensor feels nothing,
-  like me when you call my name.
+  Tape the disc firmly to whatever you're monitoring. A loose sensor feels nothing.
 
 # ---------------- Orientation and Navigation ----------------
 /components/motion-and-position/orientation-and-navigation/accelerometer/: >-
-  Lying flat, it reads about **9.8 m/s²** on Z. That's gravity, not motion. Gravity is
-  also why things fall off tables. Not my fault.
+  Lying flat, it reads about **9.8 m/s²** on Z. That's gravity, not motion. 
 /components/motion-and-position/orientation-and-navigation/compass/: >-
   Keep the compass away from laptops, motors, and magnets or it'll point the wrong
   way. 
 /components/motion-and-position/orientation-and-navigation/accelerometer-compass/: >-
   Gyroscope readings slowly drift. Average a few seconds of readings while it sits
-  still and subtract that offset. I can sit still for hours, if you need help.
+  still and subtract that offset. 
 /components/motion-and-position/orientation-and-navigation/tilt-sensor/: >-
   Tilt switches bounce as they tip. Wait a few milliseconds and read again before
-  reacting. Always land on your feet.
+  reacting. 
 
 # ---------------- Inputs ----------------
 /components/user-inputs-and-biometrics/inputs/push-button/: >-
@@ -105,10 +101,10 @@
 # ---------------- Biometrics ----------------
 /components/user-inputs-and-biometrics/biometrics/heart-rate-sensor/: >-
   Press lightly! Squeezing pushes the blood out of your fingertip and the pulse
-  disappears. Gentle pets only.
+  disappears. 
 /components/user-inputs-and-biometrics/biometrics/oximeter/: >-
   Readings take several seconds to settle, and any movement throws them off. Hold
-  still, like a cat staring at a wall.
+  still, like a cat staring at a squirrel.
 
 # ---------------- Common Components ----------------
 /components/common-components/dc-motors/: >-
