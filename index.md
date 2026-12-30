@@ -38,18 +38,14 @@ how_to_use: >-
   wiring diagrams, and example Arduino code.
 
 # ---------------- Mistakes we see in lab ----------------
-mistakes_title: Mistakes we see in lab
+mistakes_title: Common issues we see in lab
 common_mistakes:
   - title: No shared ground.
     text: If a motor or sensor runs off its own power supply, connect that supply's GND to the Arduino's GND too. Without it, readings jump around and motors twitch.
-  - title: Wrong voltage.
-    text: Check whether a module wants 3.3V or 5V before wiring it. The UNO R4's pins are 5V, and some breakout boards only accept 3.3V.
-  - title: Charge-only USB cable.
-    text: If no port shows up in the Arduino IDE, try a different USB-C cable. Some cables only carry power, not data.
+  - title: No Port Found in Arudino IDE.
+    text: If no port shows up in the Arduino IDE, try a different USB port or cable. Some cables only carry power, not data.
   - title: Motor wired straight to a pin.
-    text: A digital pin only supplies a few milliamps. DC and stepper motors need a driver board, and bigger servos need their own supply.
-  - title: Split breadboard rails.
-    text: On some long breadboards the power rails stop halfway. If the red and blue lines have a gap, bridge the two halves with a jumper.
+    text: A digital pin can only supply a few milliamps; enough for a control signal but not enough to power a motor. DC and stepper motors need a driver and their own power supply.
   - title: Garbled Serial Monitor.
     text: Set the Serial Monitor to the same speed as `Serial.begin()` in your sketch, usually 9600 or 115200.
 
