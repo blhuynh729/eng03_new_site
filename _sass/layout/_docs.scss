@@ -183,7 +183,11 @@
 // Component pages, by the width of the content panel:
 //   narrow  (< 872px)  one full-width reading column; "On this page" is hidden
 //   medium             reading column on the left, "On this page" on the right
-//   wide   (>= 1276px) reading column centered, "On this page" in the right margin
+//   wide   (>= 1276px) reading column in the middle, "On this page" in the right
+//                      margin. With the sidebar collapsed the column is exactly
+//                      centered; with it expanded, the space on the left is a
+//                      third of the leftover width instead of half, so the text
+//                      sits closer to the sidebar.
 // 872 = 640 (narrowest comfortable reading column) + 32 gap + 200 TOC
 // 1276 = 780 (--content-max) + 2 × (200 TOC + 48 gap)
 .component > :not(.component-body) {
@@ -219,13 +223,26 @@
 }
 
 @container docs (min-width: 1276px) {
+  .component {
+    // Width left over beside the reading column and its two gaps
+    --spare: calc(100cqi - var(--content-max) - 96px);
+    // Space to the left of the column: a third of the spare width while the
+    // sidebar is expanded, half (exactly centered) while it's collapsed
+    --space-left: calc(var(--spare) / 3);
+
+    [data-sidebar="collapsed"] & {
+      --space-left: calc(var(--spare) / 2);
+    }
+  }
+
+  // Breadcrumbs, title, and pager line up with the reading column
   .component > :not(.component-body) {
-    margin-inline: auto;
+    margin-left: calc(var(--space-left) + 48px);
+    margin-right: 0;
   }
 
   .component-body {
-    // Equal side tracks keep the reading column centered
-    grid-template-columns: minmax(0, 1fr) minmax(0, var(--content-max)) minmax(var(--toc-w), 1fr);
+    grid-template-columns: var(--space-left) minmax(0, var(--content-max)) minmax(var(--toc-w), 1fr);
     justify-content: stretch;
     column-gap: 48px;
 

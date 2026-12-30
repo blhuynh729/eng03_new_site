@@ -69,23 +69,13 @@ layout: docs
       {%- for part in parts offset: 1 -%}
         {%- assign bits = part | split: '"' -%}
         {%- assign sid = bits[1] -%}
-        {%- comment -%} Pick the section icon from the heading's id {%- endcomment -%}
-        {%- assign sicon = 'bookmark' -%}
-        {%- if sid contains 'description' or sid contains 'about' or sid contains 'overview' -%}
-          {%- assign sicon = 'info' -%}
-        {%- elsif sid contains 'pinout' -%}
-          {%- assign sicon = 'chip' -%}
-        {%- elsif sid contains 'wiring' or sid contains 'connect' -%}
-          {%- assign sicon = 'plug' -%}
-        {%- elsif sid contains 'code' -%}
-          {%- assign sicon = 'code' -%}
-        {%- endif %}
+        {%- assign is_wiring = false -%}
+        {%- if sid contains 'wiring' or sid contains 'connect' -%}{%- assign is_wiring = true -%}{%- endif %}
       <section class="doc-section reveal" data-section="{{ sid }}">
-        <span class="doc-section__icon">{% include icon.html name=sicon %}</span>
         <h2{{ part }}
       </section>
       {%- comment -%} The cat tip goes right after the Wiring section {%- endcomment -%}
-      {%- if sicon == 'plug' and cat_tip_shown == false %}
+      {%- if is_wiring and cat_tip_shown == false %}
       {% include cat-tip.html tip=cat_tip %}
       {%- assign cat_tip_shown = true -%}
       {%- endif %}
