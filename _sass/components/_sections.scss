@@ -12,34 +12,12 @@
   box-shadow: var(--shadow-sm);
 
   .prose & > h2 {
-    display: flex;
-    align-items: center;
-    min-height: 40px;
     margin-top: 0;
-    margin-left: 54px;
     margin-bottom: 0.6em;
   }
 
   .prose & > h2 + * {
     margin-top: 0;
-  }
-}
-
-.doc-section__icon {
-  position: absolute;
-  top: clamp(20px, 3vw, 32px);
-  left: clamp(20px, 3vw, 32px);
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  color: var(--accent-ink, var(--brand));
-  @include accent-tint(12%);
-
-  .icon {
-    width: 20px;
-    height: 20px;
   }
 }
 
