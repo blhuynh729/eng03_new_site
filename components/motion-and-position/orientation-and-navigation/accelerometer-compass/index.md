@@ -116,10 +116,8 @@ void setupSensor() {
 }
 
 void setup(void) {
-#ifndef ESP8266
-  while (!Serial);
-#endif
   Serial.begin(9600);
+  while (!Serial) delay(10);  // wait for the Serial Monitor on boards with native USB
   Serial.println("LSM9DS1 Test"); Serial.println("");
 
   pinMode(LED_BUILTIN, OUTPUT);
@@ -174,7 +172,7 @@ void loop(void) {
   }
 
   Serial.print("heading: "); Serial.println(heading);
-  Serial.println("/");
+  Serial.println();
 
   /* Delay before the next sample */
   delay(1000);

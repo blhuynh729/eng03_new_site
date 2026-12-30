@@ -69,11 +69,10 @@ signal line to arduino digital pin 2.
 
 byte statusLed    = 13;
 
-byte sensorInterrupt = 2;
 byte sensorPin       = 2;
 
-// The hall-effect flow sensor outputs approximately 4.5 pulses per second per
-// litre/minute of flow.
+// Pulses per second at a flow of 1 litre/minute. About 7.5 for the common
+// YF-S201 sensor; check your sensor's datasheet.
 float calibrationFactor = 7.4;
 
 volatile byte pulseCount;
@@ -102,10 +101,10 @@ void setup()
   totalMilliLitres  = 0;
   oldTime           = 0;
 
-  // The Hall-effect sensor is connected to pin 2 which uses interrupt 0.
+  // digitalPinToInterrupt() finds the interrupt for pin 2 on any board.
   // Configured to trigger on a FALLING state change (transition from HIGH
   // state to LOW state)
-  attachInterrupt(sensorInterrupt, pulseCounter, FALLING);
+  attachInterrupt(digitalPinToInterrupt(sensorPin), pulseCounter, FALLING);
 }
 
 /**
@@ -117,7 +116,7 @@ void loop()
   {
     // Disable the interrupt while calculating flow rate and sending the value to
     // the host
-    detachInterrupt(sensorInterrupt);
+    detachInterrupt(digitalPinToInterrupt(sensorPin));
 
     // Because this loop may not complete in exactly 1 second intervals we calculate
     // the number of milliseconds that have passed since the last execution and use
@@ -146,16 +145,16 @@ void loop()
     // Print the cumulative total of litres flowed since starting
     Serial.print("Output Liquid Quantity: ");
     Serial.print(totalMilliLitres);
-    Serial.println("mL");
+    Serial.print("mL");
     Serial.print("\t");
     Serial.print(totalMilliLitres / 1000);
-    Serial.print("L");
+    Serial.println("L");
 
     // Reset the pulse counter so we can start incrementing again
     pulseCount = 0;
 
     // Enable the interrupt again now that we've finished sending output
-    attachInterrupt(sensorInterrupt, pulseCounter, FALLING);
+    attachInterrupt(digitalPinToInterrupt(sensorPin), pulseCounter, FALLING);
   }
 }
 

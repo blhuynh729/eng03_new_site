@@ -71,13 +71,14 @@ void setup() {
 
 void loop() {
   soilMoistureValue = analogRead(A0); // put Sensor insert into soil
-  if (soilMoistureValue > WaterValue && soilMoistureValue < (WaterValue + intervals)) {
+  // Lower readings mean wetter soil
+  if (soilMoistureValue <= (WaterValue + intervals)) {
     Serial.println("Very Wet");
   }
-  else if (soilMoistureValue > (WaterValue + intervals) && soilMoistureValue < (AirValue - intervals)) {
+  else if (soilMoistureValue <= (AirValue - intervals)) {
     Serial.println("Wet");
   }
-  else if (soilMoistureValue < AirValue && soilMoistureValue > (AirValue - intervals)) {
+  else {
     Serial.println("Dry");
   }
   delay(100);
