@@ -170,6 +170,18 @@
   @include down($bp-md) {
     border-radius: 0;
   }
+
+  // Laptops: more room between the sidebar and the page. Wider screens
+  // already have plenty, so they keep the usual gutter.
+  @media (min-width: $bp-md) and (max-width: 1679.98px) {
+    padding-left: 80px;
+
+    // Component pages: "On this page" moves closer to the right edge by the
+    // same amount, so the reading column keeps its width
+    &:has(> .component) {
+      padding-right: 16px;
+    }
+  }
 }
 
 // Listing pages: one centered column
