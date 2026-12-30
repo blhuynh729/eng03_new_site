@@ -102,12 +102,15 @@ void loop()
   duration = pulseIn(echoPin, HIGH);
  
   // Calculating the distance
-  // Distance = (Speed x Time) / 2 = (34cm/ms x 1.5ms) / 2 = 25.5cm.
+  // Distance = (Speed x Time) / 2, with sound at about 0.034 cm per microsecond
   distance = duration * 0.034 / 2;
  
   // Print the distance on the Serial Monitor
   Serial.print("Distance: ");
   Serial.println(distance);
+
+  // Give the echo time to die out before the next ping (at least 60 ms)
+  delay(100);
 }
 
 ```

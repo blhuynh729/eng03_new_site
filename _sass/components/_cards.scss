@@ -1,9 +1,7 @@
 @use "../abstracts/mixins" as *;
 
-// Shared card surface with a cursor-following glow (see assets/js/modules/glow.js)
+// Shared card surface
 .card {
-  --mx: 50%;
-  --my: 0%;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -15,24 +13,10 @@
   isolation: isolate;
   transition: transform var(--dur) ease, box-shadow var(--dur) ease;
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent, var(--brand)) 8%, transparent), transparent 60%);
-    opacity: 0;
-    transition: opacity var(--dur) ease;
-  }
-
   // Lift and deepen the shadow on hover, like the original site's cards
   &:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-md);
-
-    &::before {
-      opacity: 1;
-    }
 
     .card__arrow {
       transform: translateX(4px);

@@ -68,11 +68,11 @@ void setup() {
 
 void loop() {
   int value = analogRead(A5);
-  Serial.println("Analog Value: ");
+  Serial.print("Analog Value: ");
   Serial.println(value);
 
-  // if the value from the photoresistor is greater than 450
-  // LED turns on, else the LED is off
+  // Night light: if the value is greater than 450 (bright),
+  // the LED turns off; otherwise (dark) the LED turns on
   if (value > 450) {
     digitalWrite(led_pin, LOW);
   } else {

@@ -1,11 +1,10 @@
 @use "../../abstracts/mixins" as *;
 
-// First-time checklist beside the quick-link cards
+// First-time checklist beside the handy links
 .getting-started {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 56px);
-  align-items: center;
+  gap: 24px clamp(24px, 4vw, 56px);
 
   @include down($bp-md) {
     grid-template-columns: minmax(0, 1fr);
@@ -16,7 +15,7 @@
   }
 }
 
-// Numbered steps joined by a line that draws in when revealed
+// Numbered steps joined by a line
 .checklist {
   position: relative;
   display: grid;
@@ -33,17 +32,6 @@
     left: 17px;
     width: 2px;
     background: var(--brand);
-    transform: scaleY(0);
-    transform-origin: top;
-    transition: transform 1.2s var(--ease-out) 300ms;
-
-    .is-visible & {
-      transform: scaleY(1);
-    }
-
-    html:not(.js) & {
-      transform: none;
-    }
   }
 }
 
@@ -72,55 +60,28 @@
   font-family: var(--font-display);
   font-weight: 700;
   z-index: 1;
-
-  .is-visible & {
-    animation: pop 450ms var(--ease-spring) both;
-    animation-delay: calc(300ms + var(--i, 0) * 180ms);
-  }
 }
 
-.quick-links {
+.link-list {
   display: grid;
   gap: 14px;
-}
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
 
-.quick-link {
-  flex-direction: row;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 20px;
-}
-
-.quick-link__icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 46px;
-  height: 46px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent-ink, var(--brand));
-
-  .icon {
-    width: 22px;
-    height: 22px;
+  li {
+    display: grid;
+    gap: 2px;
+    padding-left: 14px;
+    border-left: 2px solid var(--border-strong);
   }
-}
 
-.quick-link__text {
-  display: grid;
-  gap: 2px;
-  flex: 1;
-  min-width: 0;
-}
+  a {
+    font-weight: 600;
+  }
 
-.quick-link__title {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.quick-link__desc {
-  color: var(--text-body);
-  font-size: 0.9rem;
+  span {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
 }

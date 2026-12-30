@@ -1,0 +1,17 @@
+{%- comment -%} "What's in your kit": the kit list in index.md. Hidden until the list has items. {%- endcomment -%}
+{%- if page.kit and page.kit.size > 0 %}
+<section class="home-section kit">
+  <h2>{{ page.kit_title | default: "What's in your kit" }}</h2>
+  {%- if page.kit_note %}
+  <p class="home-section__lead">{{ page.kit_note }}</p>
+  {%- endif %}
+  <ul class="kit__list">
+    {%- for part in page.kit %}
+    <li>
+      {%- if part.qty %}<span class="kit__qty">{{ part.qty }}×</span>{% endif %}
+      {%- if part.url %}<a href="{{ part.url | relative_url }}">{{ part.name }}</a>{% else %}<span>{{ part.name }}</span>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

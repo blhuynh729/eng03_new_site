@@ -1,0 +1,34 @@
+{%- comment -%}
+  "Recently added" (recent_updates) beside "Need help?" (help), both in index.md.
+  Either one is skipped when its list is empty.
+{%- endcomment -%}
+{%- assign has_updates = false -%}{%- if page.recent_updates and page.recent_updates.size > 0 %}{% assign has_updates = true %}{% endif -%}
+{%- assign has_help = false -%}{%- if page.help and page.help.size > 0 %}{% assign has_help = true %}{% endif -%}
+{%- if has_updates or has_help %}
+<section class="home-section updates">
+  {%- if has_updates %}
+  <div>
+    <h2>Recently added</h2>
+    <ul class="updates__list">
+      {%- for item in page.recent_updates limit: 6 %}
+      <li>
+        <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %-d, %Y" }}</time>
+        <span>{% if item.url %}<a href="{{ item.url | relative_url }}">{{ item.text }}</a>{% else %}{{ item.text }}{% endif %}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endif %}
+
+  {%- if has_help %}
+  <div>
+    <h2>Need help?</h2>
+    <ul class="help__list">
+      {%- for line in page.help %}
+      <li>{{ line | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endif %}
+</section>
+{%- endif %}

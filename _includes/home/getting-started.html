@@ -1,31 +1,32 @@
-{%- comment -%} First-time checklist (getting_started) beside quick links (quick_links) from index.md {%- endcomment -%}
-{%- if page.getting_started or page.quick_links %}
+{%- comment -%} First-time checklist (getting_started) beside useful links (handy_links), both in index.md {%- endcomment -%}
+{%- if page.getting_started or page.handy_links %}
 <section class="home-section getting-started">
-  <div class="getting-started__steps reveal">
-    <p class="eyebrow">Getting Started</p>
+  {%- if page.getting_started %}
+  <div>
     <h2>{{ page.getting_started_title | default: "New to Arduino?" }}</h2>
     <ol class="checklist">
       {%- for step in page.getting_started %}
-      <li class="checklist__item" style="--i: {{ forloop.index0 }}">
+      <li class="checklist__item">
         <span class="checklist__num">{{ forloop.index }}</span>
         <span>{{ step | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
       </li>
       {%- endfor %}
     </ol>
   </div>
+  {%- endif %}
 
-  {%- if page.quick_links %}
-  <div class="quick-links">
-    {%- for link in page.quick_links %}
-    <a class="card quick-link reveal" href="{{ link.url | relative_url }}" style="--accent: {{ link.color | default: 'var(--brand)' }}; --i: {{ forloop.index0 }}" data-glow>
-      <span class="quick-link__icon">{% include icon.html name=link.icon %}</span>
-      <span class="quick-link__text">
-        <span class="quick-link__title">{{ link.title }}</span>
-        <span class="quick-link__desc">{{ link.description }}</span>
-      </span>
-      {% include icon.html name="arrow-right" class="card__arrow" %}
-    </a>
-    {%- endfor %}
+  {%- if page.handy_links %}
+  <div>
+    <h2>{{ page.handy_links_title | default: "Handy links" }}</h2>
+    <ul class="link-list">
+      {%- for link in page.handy_links %}
+      {%- assign external = link.url | slice: 0, 4 %}
+      <li>
+        <a href="{% if external == 'http' %}{{ link.url }}{% else %}{{ link.url | relative_url }}{% endif %}">{{ link.title }}</a>
+        {%- if link.note %}<span>{{ link.note }}</span>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
   </div>
   {%- endif %}
 </section>

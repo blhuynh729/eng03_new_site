@@ -62,6 +62,7 @@ A stepper motor driver board should never be powered directly with an Arduino. T
 
 ## Example Code
 ```arduino
+/*
 * ------------------------------------------------------------------------------
 * This is example code of how to use the Stepper Motor with the Arduino.
 * ------------------------------------------------------------------------------
@@ -91,7 +92,7 @@ Stepper myStepper = Stepper(stepsPerRevolution, 8, 10, 9, 11); //Yes, the order 
 
 void setup() {
  // Set the speed to 10 rpm:
- myStepper.setSpeed(10); //MAXIMUM SPEED IS 25
+ myStepper.setSpeed(10); // About 15 rpm is the most the 28BYJ-48 can do reliably
   // Begin Serial communication at a baud rate of 9600:
  Serial.begin(9600);
 }
@@ -101,11 +102,11 @@ void loop() {
  int steps = map(angleDeg, 0, 360, 0, stepsPerRevolution); //Converts angle in degrees to the number of steps you want to take, you can exceed 360 degrees
  Serial.println(angleDeg);
 
- // Step one revolution in one direction:
+ // Turn angleDeg in one direction:
  Serial.println("clockwise");
  myStepper.step(steps);
  delay(500);
-  // Step one revolution in the other direction:
+  // Turn angleDeg in the other direction:
  Serial.println("counterclockwise");
  myStepper.step(-steps);
  delay(500);

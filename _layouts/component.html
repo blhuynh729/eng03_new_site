@@ -30,15 +30,8 @@ layout: docs
         {%- if page.summary %}
         <p class="page-hero__lead reveal" style="--i: 3">{{ page.summary }}</p>
         {%- endif %}
-        {%- if page.difficulty or page.keywords %}
-        <ul class="chips reveal" style="--i: 4">
-          {%- if page.difficulty %}<li class="chip chip--accent">{{ page.difficulty }}</li>{% endif %}
-          {%- for kw in page.keywords %}<li class="chip">{{ kw }}</li>{% endfor %}
-        </ul>
-        {%- endif %}
       </div>
     </div>
-    <nav class="section-pills reveal" style="--i: 5" aria-label="Sections on this page" data-section-pills></nav>
   </header>
 
   {%- if page.specs or page.parts %}

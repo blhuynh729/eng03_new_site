@@ -83,7 +83,7 @@ void setup() {
 void loop() {
   // read the sensor on analog A0:
   int sensorReading = analogRead(A0);
-  // map the sensor range (four options):
+  // map the sensor range to 0-4 (lower readings mean more water):
   // ex: 'long int map(long int, long int, long int, long int, long int)'
   int range = map(sensorReading, sensorMin, sensorMax, 0, 4);
 
@@ -92,7 +92,7 @@ void loop() {
     case 0:    // Sensor getting wet
       Serial.println("Heavy Rain");
       break;
-    case 1:    // Sensor dry
+    case 1:    // Sensor a little wet
       Serial.println("Light Rain");
       break;
     default:

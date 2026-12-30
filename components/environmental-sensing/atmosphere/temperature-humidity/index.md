@@ -131,6 +131,9 @@ void loop() {
         Serial.print(" °C\tHumidity: ");
         Serial.print(humidity);
         Serial.println(" %");
+    } else {
+        // Print what went wrong (for example a timeout if the wiring is loose)
+        Serial.println(DHT11::getErrorString(result));
     }
 }
 ```

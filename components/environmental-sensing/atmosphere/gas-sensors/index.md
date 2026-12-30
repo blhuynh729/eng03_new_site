@@ -69,19 +69,19 @@ Where Rs is the sensor resistance, RL is the load resistance, Vin is 5V and Vout
 The code below is written to calibrate Ro assuming the CO2 concentration is 400 ppm.
 
 ```arduino
-#define MQ_PIN                       (0)     // define which analog input channel you are going to use
+#define MQ_PIN                       (A0)    // define which analog input pin you are going to use
 #define RL_VALUE                     (2)     // define the load resistance on the board, in kilo ohms
 #define CLEANAIRRS_RO                (3.51)  // define the rs/ro ratio in clean air, given in datasheet
 
 /***********************Software Related Macros***********************************/
 #define CALIBARAION_SAMPLE_TIMES     (50)    // define how many samples you are going to take in the calibration phase
 #define CALIBRATION_SAMPLE_INTERVAL  (500)   // define the time interval(in millisecond) between each samples in the calibration phase
-#define READ_SAMPLE_INTERVAL         (50)    // define how many samples you are going to take in normal operation
-#define READ_SAMPLE_TIMES            (5)     // define the time interval(in millisecond) between each samples in normal operation
+#define READ_SAMPLE_INTERVAL         (50)    // define the time interval(in millisecond) between each samples in normal operation
+#define READ_SAMPLE_TIMES            (5)     // define how many samples you are going to take in normal operation
 
 /****************************Globals**********************************************/
 float COCurve[2] = {-3.892, 2.770};    // B and logA for the given gas
-float NH4Curve[2] = {-2.533, 1.999};
+float NH3Curve[2] = {-2.533, 1.999};  // ammonia
 float CO2Curve[2] = {-2.825, 2.027};
 float AlcoholCurve[2] = {-3.327, 1.904};
 float TolueneCurve[2] = {-3.591, 1.653};
@@ -96,7 +96,7 @@ void setup()
   Ro = MQCalibration(MQ_PIN, CO2Curve);
   Serial.print(" Ro= ");
   Serial.print(Ro);
-  Serial.print(" kohm");
+  Serial.println(" kohm");
   delay(2000);
 }
 
@@ -108,19 +108,18 @@ void loop()
   Serial.print("CO:");
   Serial.print(MQGetPercentage(MQRead(MQ_PIN)/Ro, COCurve));
   Serial.print("ppm    ");
-  Serial.print("NH4:");
-  Serial.print(MQGetPercentage(MQRead(MQ_PIN)/Ro, NH4Curve));
+  Serial.print("NH3:");
+  Serial.print(MQGetPercentage(MQRead(MQ_PIN)/Ro, NH3Curve));
   Serial.print("ppm    ");
   Serial.print("Alcohol:");
   Serial.print(MQGetPercentage(MQRead(MQ_PIN)/Ro, AlcoholCurve));
-  Serial.print("ppm");
-  Serial.print("Toluene");
+  Serial.print("ppm    ");
+  Serial.print("Toluene:");
   Serial.print(MQGetPercentage(MQRead(MQ_PIN)/Ro, TolueneCurve));
-  Serial.print("ppm");
-  Serial.print("Acetone");
+  Serial.print("ppm    ");
+  Serial.print("Acetone:");
   Serial.print(MQGetPercentage(MQRead(MQ_PIN)/Ro, AcetoneCurve));
-  Serial.print("ppm");
-  Serial.println(" ");
+  Serial.println("ppm");
 }
 
 /****************** MQResistanceCalculation ****************************************
@@ -132,8 +131,9 @@ void loop()
  ************************************************************************************/
 float MQResistanceCalculation(int raw_adc)
 {
-    float r;
-    r = (RL_VALUE * (1023 - raw_adc) / raw_adc);
+    if (raw_adc == 0) raw_adc = 1;  // avoid dividing by zero
+    // (float) keeps the decimals; integer math here would round Rs down to a whole number
+    float r = (float)RL_VALUE * (1023 - raw_adc) / raw_adc;
     return r;
 }
 
@@ -194,7 +194,7 @@ float MQCalibration(int mq_pin, float *pcurve)
     val = val / CALIBARAION_SAMPLE_TIMES;
 
     // Calculate Ro assuming 400 ppm CO2
-    ro = val / pow(10, ((log10(400) - CO2Curve[1]) / CO2Curve[0]));
+    ro = val / pow(10, ((log10(400) - pcurve[1]) / pcurve[0]));
 
     return ro;
 }

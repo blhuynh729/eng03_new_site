@@ -113,8 +113,9 @@ void loop() {
   // React to only 1 state change to avoid double count
   if (currentStateCLK != lastStateCLK && currentStateCLK == 1) {
 
-    // If the DT state is different than the CLK state then
+    // If the DT state is the same as the CLK state then
     // the encoder is rotating CCW so decrement
+    // (if your directions come out backwards, swap the CLK and DT wires)
     if (digitalRead(DT) == currentStateCLK) {
       counter--;
       currentDir = "CCW";

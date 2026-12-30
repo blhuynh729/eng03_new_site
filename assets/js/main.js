@@ -7,7 +7,6 @@ import { initToc } from './modules/toc.js';
 import { initLightbox } from './modules/lightbox.js';
 import { initSearch } from './modules/search.js';
 import { initReveal } from './modules/reveal.js';
-import { initGlow } from './modules/glow.js';
 import { initCat } from './modules/cat.js';
 
 const features = [
@@ -19,7 +18,6 @@ const features = [
   initLightbox,
   initSearch,
   initReveal,
-  initGlow,
   initCat,
 ];
 

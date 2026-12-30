@@ -67,7 +67,7 @@ void setup()
 void loop()
 {
   int val;
-  val = analogRead(0); // Connect the analog piezoelectric ceramic vibration sensor to analog interface 0
+  val = analogRead(A0); // Connect the analog piezoelectric ceramic vibration sensor to pin A0
   Serial.print("Vibration is ");
   Serial.println(val, DEC); // Print the analog value read via serial port
   delay(100);

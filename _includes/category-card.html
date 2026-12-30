@@ -16,7 +16,7 @@
 {%- else -%}
   {%- assign card_count = site.pages | where: "layout", "component" | where: "category", card.category | size -%}
 {%- endif -%}
-<a class="card category-card reveal" href="{{ card.url | relative_url }}" style="--accent: {{ card.color | default: 'var(--brand)' }}; --i: {{ include.index | default: 0 }}" data-glow>
+<a class="card category-card reveal" href="{{ card.url | relative_url }}" style="--accent: {{ card.color | default: 'var(--brand)' }}; --i: {{ include.index | default: 0 }}">
   <span class="category-card__icon">{% include icon.html name=card.icon %}</span>
   <h3 class="category-card__title">{{ card.title }}</h3>
   {%- if card.description %}

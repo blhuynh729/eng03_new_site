@@ -1,4 +1,5 @@
-// Fades elements with the .reveal class in as they scroll into view.
+// Marks .reveal elements with .is-visible once they scroll into view.
+// Only the cat tip reacts to it (its speech bubble pops in).
 export function initReveal() {
   const targets = document.querySelectorAll('.reveal');
   if (!targets.length) return;
