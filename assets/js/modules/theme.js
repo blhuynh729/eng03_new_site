@@ -24,6 +24,10 @@ function applyTheme(theme) {
   if (theme) root.dataset.theme = theme;
   else delete root.dataset.theme;
   root.dataset.themeResolved = theme || (media.matches ? 'dark' : 'light');
+  // The header switch is "on" in dark mode
+  document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+    button.setAttribute('aria-checked', String(root.dataset.themeResolved === 'dark'));
+  });
 }
 
 // Switch instantly: hover/color transitions are paused until the new colors

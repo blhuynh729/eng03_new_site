@@ -17,9 +17,13 @@
     </button>
 
     <div class="site-header__actions">
-      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
-        {% include icon.html name="sun" class="theme-toggle__sun" %}
-        {% include icon.html name="moon" class="theme-toggle__moon" %}
+      <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode" data-theme-toggle>
+        <span class="theme-switch__track" aria-hidden="true">
+          <span class="theme-switch__knob">
+            {% include icon.html name="sun" class="theme-switch__knob-sun" %}
+            {% include icon.html name="moon" class="theme-switch__knob-moon" %}
+          </span>
+        </span>
       </button>
 
       {%- if site.repo_url != "" and site.repo_url %}

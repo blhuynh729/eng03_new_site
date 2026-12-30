@@ -198,32 +198,71 @@
   }
 }
 
-// Sun/moon swap
-.theme-toggle {
+// Light/dark switch, modeled on docs.arduino.cc: a small gray pill with a
+// larger round knob that overhangs it; the knob carries the sun (light) or
+// the moon (dark) and sits on the right in dark mode. No animation: it
+// switches instantly, like the page colors
+.theme-switch {
+  display: inline-grid;
+  place-items: center;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+.theme-switch__track {
   position: relative;
-  overflow: hidden;
+  display: block;
+  width: 37px;
+  height: 20px;
+  border-radius: 10px;
+  background: #d4d9de;
+
+  [data-theme-resolved="dark"] & {
+    background: #090f11;
+  }
+}
+
+.theme-switch__knob {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #5c6670;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.15);
 
   .icon {
-    position: absolute;
-    transition: transform 500ms var(--ease-spring), opacity var(--dur) ease;
-  }
-
-  .theme-toggle__moon {
-    transform: translateY(120%) rotate(-90deg);
-    opacity: 0;
+    grid-area: 1 / 1;
+    width: 15px;
+    height: 15px;
   }
 
   [data-theme-resolved="dark"] & {
-    .theme-toggle__sun {
-      transform: translateY(-120%) rotate(90deg);
-      opacity: 0;
-    }
-
-    .theme-toggle__moon {
-      transform: none;
-      opacity: 1;
-    }
+    transform: translateX(17px);
+    background: #4a5058;
+    color: #e0e0e0;
   }
+}
+
+.theme-switch__knob-moon,
+[data-theme-resolved="dark"] .theme-switch__knob-sun {
+  opacity: 0;
+}
+
+[data-theme-resolved="dark"] .theme-switch__knob-moon {
+  opacity: 1;
 }
 
 // Reading progress bar (component pages)
