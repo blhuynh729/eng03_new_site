@@ -1,27 +1,23 @@
 @use "../abstracts/mixins" as *;
 
-// Navy in both themes, like the sidebar. As in _sidebar.scss, tokens are
-// re-scoped so everything inside reads as light-on-navy: the sidebar's text
-// color, translucent white controls, and gold for the logo, focus, and highlights.
+// Top bar in the style of docs.arduino.cc: white (dark gray in dark mode)
+// with a thin bottom line, a square logo tile flush with the left edge, the
+// site name, a wide search box lined up with the page content, and the theme
+// switch on the right. Navigation itself lives in the sidebar.
 .site-header {
-  --surface: rgba(255, 255, 255, 0.08);
-  --surface-2: rgba(255, 255, 255, 0.14);
-  --border: rgba(255, 255, 255, 0.18);
-  --border-strong: rgba(255, 255, 255, 0.35);
-  --text: var(--nav-text);
-  --text-muted: var(--nav-text);
-  --text-subtle: rgba(255, 255, 255, 0.78);
-  --brand: var(--ucd-gold);
-  --brand-contrast: var(--ucd-blue);
-
   position: sticky;
   top: 0;
   z-index: 50;
   height: var(--header-h);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  background: var(--ucd-blue);
-  color: var(--nav-text);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
   view-transition-name: site-header;
+  transition: box-shadow var(--dur) ease;
+
+  &.is-scrolled {
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+  }
 }
 
 .site-header__inner {
@@ -29,50 +25,69 @@
   align-items: center;
   gap: 16px;
   height: 100%;
-  padding: 0 var(--gutter);
+  padding-right: var(--gutter);
 }
 
-// Menu button opens the sidebar drawer on small screens only; on desktop the
-// sidebar has its own collapse button on its edge
-.site-header .site-header__menu {
-  @include up($bp-md) {
-    display: none;
-  }
-}
-
+// Logo tile + name take the sidebar's width on desktop, so the search box
+// starts where the page content does
 .brand {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 10px;
+  flex-shrink: 0;
+  gap: 14px;
+  height: 100%;
   min-width: 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  color: var(--text);
 
-  &:hover .brand__mark {
-    transform: rotate(-8deg) scale(1.06);
+  @include up($bp-md) {
+    width: var(--sidebar-w);
   }
 }
 
 .brand__mark {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--brand);
-  color: var(--brand-contrast);
-  transition: transform var(--dur) var(--ease-spring);
+  flex-shrink: 0;
+  width: var(--header-h);
+  height: 100%;
+  background: var(--ucd-blue);
+  color: var(--ucd-gold);
 
   .icon {
-    width: 20px;
-    height: 20px;
+    width: 26px;
+    height: 26px;
+  }
+}
+
+// On pages with the sidebar (desktop only), the logo area is navy and exactly
+// as wide as the sidebar, so the navy runs as one column from the top of the
+// window to the bottom. When the sidebar is collapsed it goes back to the
+// plain white style with just the navy logo tile.
+.site-header--with-sidebar .brand {
+  @include up($bp-md) {
+    // Cover the header's bottom line so the navy meets the sidebar seamlessly
+    height: calc(100% + 1px);
+    margin-bottom: -1px;
+    padding-right: 16px;
+    background: var(--ucd-blue);
+    color: var(--nav-text);
+
+    [data-sidebar="collapsed"] & {
+      width: auto;
+      background: transparent;
+      color: var(--text);
+    }
   }
 }
 
 .brand__text {
   overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-overflow: ellipsis;
+  text-transform: uppercase;
   white-space: nowrap;
 
   @include down($bp-sm) {
@@ -80,50 +95,55 @@
   }
 }
 
-.site-nav {
+// Wide search box, like a text field
+.search-trigger {
   display: flex;
-  gap: 4px;
-  margin-left: 12px;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  max-width: 560px;
+  height: 40px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text-subtle);
+  font-size: 0.92rem;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur) ease;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 14%, transparent);
+  }
+
+  .icon {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+
+  @include down($bp-md) {
+    flex: 0 0 auto;
+    width: 40px;
+    margin-left: auto;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+.search-trigger__label {
+  margin-right: auto;
 
   @include down($bp-md) {
     display: none;
   }
 }
 
-.site-nav__link {
-  position: relative;
-  padding: 6px 12px;
-  border-radius: 999px;
-  color: var(--text-muted);
-  font-size: 1rem; // same size as the sidebar's section titles
-  font-weight: 500;
-  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
-
-  &::after {
-    content: "";
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 2px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--gold);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--dur) var(--ease-out);
-  }
-
-  &:hover {
-    color: var(--text);
-    background: var(--surface-2);
-  }
-
-  &.is-active {
-    color: var(--text);
-
-    &::after {
-      transform: scaleX(1);
-    }
+.search-trigger__kbd {
+  @include down($bp-md) {
+    display: none;
   }
 }
 
@@ -132,6 +152,18 @@
   align-items: center;
   gap: 8px;
   margin-left: auto;
+
+  @include down($bp-md) {
+    margin-left: 0;
+  }
+}
+
+// The menu button opens the sidebar drawer on small screens only; on desktop
+// the sidebar has its own collapse button on its edge
+.site-header .site-header__menu {
+  @include up($bp-md) {
+    display: none;
+  }
 }
 
 .icon-btn {
@@ -157,52 +189,6 @@
   .icon {
     width: 18px;
     height: 18px;
-  }
-}
-
-.search-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 8px 0 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-  color: var(--text-subtle);
-  font-size: 1rem; // same size as the sidebar's section titles
-  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, box-shadow var(--dur) ease;
-
-  @include up($bp-md) {
-    min-width: 280px;
-  }
-
-  &:hover,
-  &:focus-visible {
-    outline: none;
-    border-color: var(--brand);
-    color: var(--text-muted);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 14%, transparent);
-  }
-
-  .icon {
-    width: 17px;
-    height: 17px;
-  }
-}
-
-.search-trigger__label {
-  margin-right: auto;
-
-  @include down($bp-md) {
-    display: none;
-  }
-}
-
-.search-trigger__kbd {
-  @include down($bp-md) {
-    display: none;
   }
 }
 

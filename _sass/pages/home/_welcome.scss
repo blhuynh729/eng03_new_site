@@ -11,9 +11,19 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  h2 {
-    font-size: 1.4rem;
+  h1 {
+    font-size: 1.85rem;
+    letter-spacing: -0.02em;
+
+    @include down($bp-md) {
+      font-size: 1.45rem;
+    }
   }
+}
+
+// No Course Information card: the welcome text takes one readable column
+.welcome--single {
+  grid-template-columns: minmax(0, var(--content-max));
 }
 
 .welcome__prose {

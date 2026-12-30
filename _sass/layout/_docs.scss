@@ -182,7 +182,6 @@
 
 // Component pages, by the width of the content panel:
 //   narrow  (< 872px)  one full-width reading column; "On this page" is hidden
-//                      (the section buttons under the title still jump to sections)
 //   medium             reading column on the left, "On this page" on the right
 //   wide   (>= 1276px) reading column centered, "On this page" in the right margin
 // 872 = 640 (narrowest comfortable reading column) + 32 gap + 200 TOC

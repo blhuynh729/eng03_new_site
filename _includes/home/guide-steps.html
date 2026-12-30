@@ -1,35 +1,14 @@
-<section class="home-section">
-  <div class="home-section__head reveal">
-    <p class="eyebrow">How to use this site</p>
-    <h2>From part to working project</h2>
-    {%- if page.how_to_use %}
-    <p class="home-section__lead">{{ page.how_to_use }}</p>
-    {%- endif %}
-  </div>
-  <ol class="steps">
-    <li class="step reveal" style="--i: 0">
-      <span class="step__icon">{% include icon.html name="info" %}</span>
-      <span class="step__num" aria-hidden="true">01</span>
-      <h3>Description</h3>
-      <p>What the part does, how it works, and where it's used.</p>
-    </li>
-    <li class="step reveal" style="--i: 1">
-      <span class="step__icon">{% include icon.html name="chip" %}</span>
-      <span class="step__num" aria-hidden="true">02</span>
-      <h3>Pinout</h3>
-      <p>What each pin on the part does, so you know what connects where.</p>
-    </li>
-    <li class="step reveal" style="--i: 2">
-      <span class="step__icon">{% include icon.html name="plug" %}</span>
-      <span class="step__num" aria-hidden="true">03</span>
-      <h3>Wiring</h3>
-      <p>Pin-by-pin connections with diagrams so you can build it right the first time.</p>
-    </li>
-    <li class="step reveal" style="--i: 3">
-      <span class="step__icon">{% include icon.html name="code" %}</span>
-      <span class="step__num" aria-hidden="true">04</span>
-      <h3>Example code</h3>
-      <p>A tested sketch you can copy with one click and upload to your board.</p>
-    </li>
-  </ol>
+{%- comment -%} "How to use this site" (how_to_use in index.md) {%- endcomment -%}
+<section class="home-section how-to">
+  <h2>How to use this site</h2>
+  {%- if page.how_to_use %}
+  <p>{{ page.how_to_use }}</p>
+  {%- endif %}
+  <p>Every component page follows the same layout:</p>
+  <ul class="how-to__list">
+    <li><strong>Description:</strong> what the part does, how it works, and where it's used.</li>
+    <li><strong>Pinout:</strong> what each pin does, so you know what connects where.</li>
+    <li><strong>Wiring:</strong> pin-by-pin connections with a diagram.</li>
+    <li><strong>Example code:</strong> a tested sketch you can copy and upload to your board.</li>
+  </ul>
 </section>

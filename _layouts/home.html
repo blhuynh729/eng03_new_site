@@ -1,16 +1,20 @@
 ---
-layout: default
+layout: docs
 ---
 {%- comment -%}
   Home page. Each section is its own include in _includes/home/.
   The wording for every section lives in index.md (front matter + body).
+  Sections whose data is empty in index.md are skipped.
+  Uses the docs layout, so the Components sidebar (and its collapse
+  button) is on the home page too.
 {%- endcomment -%}
-<main id="main" class="home">
-  {% include home/hero.html %}
+<div class="home">
   {% include home/welcome.html %}
-  {% include home/categories.html %}
-  {% include home/outcomes.html %}
-  {% include home/guide-steps.html %}
   {% include home/getting-started.html %}
-  {% include home/closing.html %}
-</main>
+  {% include home/categories.html %}
+  {% include home/kit.html %}
+  {% include home/guide-steps.html %}
+  {% include home/mistakes.html %}
+  {% include home/updates.html %}
+  {% include home/outcomes.html %}
+</div>

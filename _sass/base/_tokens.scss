@@ -3,18 +3,19 @@
 // or their OS prefers dark (unless they picked light).
 
 // Colors and surfaces from the original course site (blhuynh729.github.io):
-// a white page, a light gray rounded content panel, white cards with soft
-// shadows, UC Davis blue and gold, and a navy sidebar in both themes.
+// a white page with gray boxes (#f8f8f8, the old site's panel gray),
+// UC Davis blue and gold, and a navy sidebar in both themes.
+// Dark mode mirrors it: a #1e1e1e page with #2d2d2d boxes.
 
 @mixin light-theme {
   color-scheme: light;
   --bg: #ffffff;
-  --panel: #f8f8f8;
+  --panel: #ffffff;
   --bg-grid: rgba(0, 0, 0, 0.05);
-  --surface: #ffffff;
+  --surface: #f8f8f8;
   --surface-2: #f0f1f3;
   --surface-3: #e6e7ea;
-  --border: rgba(0, 0, 0, 0.08);
+  --border: rgba(0, 0, 0, 0.1);
   --border-strong: rgba(0, 0, 0, 0.18);
   --text: #1a1a1a;
   --text-body: #5c5962;
@@ -40,7 +41,7 @@
   --code-header: #ffffff;
   --code-border: rgba(0, 0, 0, 0.06);
   --code-text: #111827;
-  --code-muted: rgba(0, 0, 0, 0.5);
+  --code-muted: rgba(0, 0, 0, 0.62);
   --code-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
   // Tables
   --table-head: #f0f0f0;
@@ -70,7 +71,7 @@
 @mixin dark-theme {
   color-scheme: dark;
   --bg: #1e1e1e;
-  --panel: #252525;
+  --panel: #1e1e1e;
   --bg-grid: rgba(255, 255, 255, 0.05);
   --surface: #2d2d2d;
   --surface-2: #333333;
@@ -100,7 +101,7 @@
   --code-header: #333333;
   --code-border: rgba(255, 255, 255, 0.08);
   --code-text: #d4d4d4;
-  --code-muted: rgba(255, 255, 255, 0.5);
+  --code-muted: rgba(255, 255, 255, 0.62);
   --code-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
   --table-head: #333333;
   --table-head-text: #e0e0e0;

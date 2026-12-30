@@ -1,0 +1,11 @@
+{%- comment -%} "Mistakes we see in lab": common_mistakes in index.md {%- endcomment -%}
+{%- if page.common_mistakes %}
+<section class="home-section">
+  <h2>{{ page.mistakes_title | default: "Mistakes we see in lab" }}</h2>
+  <ul class="mistakes">
+    {%- for item in page.common_mistakes %}
+    <li><strong>{{ item.title }}</strong> {{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

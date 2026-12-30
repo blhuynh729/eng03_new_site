@@ -1,5 +1,5 @@
-// Builds the section pills (hero) and the "On this page" rail from the
-// headings in the page, highlights the section being read, and adds # links.
+// Builds the "On this page" rail from the headings in the page,
+// highlights the section being read, and adds # links.
 import { el } from './utils.js';
 
 function headingText(heading) {
@@ -17,19 +17,6 @@ function addAnchors() {
     anchor.href = `#${heading.id}`;
     anchor.setAttribute('aria-label', `Link to "${headingText(heading)}"`);
     heading.append(anchor);
-  });
-}
-
-function buildPills(container, sections) {
-  sections.forEach((section) => {
-    const heading = section.querySelector(':scope > h2[id]');
-    if (!heading) return;
-    const pill = el('a', 'section-pill');
-    pill.href = `#${heading.id}`;
-    const sectionIcon = section.querySelector('.doc-section__icon svg');
-    if (sectionIcon) pill.append(sectionIcon.cloneNode(true));
-    pill.append(document.createTextNode(headingText(heading)));
-    container.append(pill);
   });
 }
 
@@ -78,11 +65,7 @@ function buildToc(nav, headings) {
 }
 
 export function initToc() {
-  const sections = [...document.querySelectorAll('.doc-section')];
-  const pills = document.querySelector('[data-section-pills]');
   const nav = document.querySelector('[data-toc]');
-
-  if (pills) buildPills(pills, sections);
 
   const headings = [...document.querySelectorAll('.prose h2[id], .prose h3[id]')];
   if (nav && headings.length) buildToc(nav, headings);

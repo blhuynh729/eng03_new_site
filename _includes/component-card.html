@@ -16,7 +16,7 @@
     {%- assign thumb = item.url | append: item.thumbnail | relative_url -%}
   {%- endif -%}
 {%- endif -%}
-<a class="card component-card reveal" href="{{ item.url | relative_url }}" style="--accent: {{ cat.color | default: 'var(--brand)' }}; --i: {{ include.index | default: 0 }}" data-glow>
+<a class="card component-card reveal" href="{{ item.url | relative_url }}" style="--accent: {{ cat.color | default: 'var(--brand)' }}; --i: {{ include.index | default: 0 }}">
   <div class="component-card__media">
     {%- if thumb %}
     <img src="{{ thumb }}" alt="" loading="lazy" decoding="async">

@@ -1,14 +1,12 @@
 {%- comment -%} Welcome text (index.md body) beside the course information card {%- endcomment -%}
 {%- assign welcome = content | strip -%}
 {%- if welcome != "" or page.course_info %}
-<section class="home-section welcome">
+<section class="home-section welcome{% unless page.course_info %} welcome--single{% endunless %}">
   <div class="welcome__text reveal">
     {%- if page.welcome_eyebrow %}
     <p class="eyebrow">{{ page.welcome_eyebrow }}</p>
     {%- endif %}
-    {%- if page.welcome_title %}
-    <h2>{{ page.welcome_title }}</h2>
-    {%- endif %}
+    <h1>{{ page.welcome_title | default: site.title }}</h1>
     <div class="prose welcome__prose">{{ content }}</div>
   </div>
 
