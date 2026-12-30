@@ -148,7 +148,10 @@
 
   // Layout
   --header-h: 64px;
-  --sidebar-w: 400px;
+  // Sidebar width: scales with the screen (300px on a laptop, 400px on a big
+  // desktop). A width the visitor drags is saved, but never takes more than
+  // 32% of the screen, so a width set on a desktop doesn't squeeze a laptop.
+  --sidebar-w: clamp(300px, 22vw, 400px);
   --toc-w: 200px;
   --content-max: 780px;
   --page-max: 1480px;

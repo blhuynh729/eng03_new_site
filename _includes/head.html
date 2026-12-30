@@ -24,7 +24,7 @@
     /* Sidebar width and collapsed state (desktop), saved by assets/js/modules/sidebar.js */
     try {
       var width = parseInt(localStorage.getItem('sidebar-width'), 10);
-      if (width >= 220 && width <= 560) root.style.setProperty('--sidebar-w', width + 'px');
+      if (width >= 220 && width <= 560) root.style.setProperty('--sidebar-w', 'min(' + width + 'px, 32vw)');
       if (localStorage.getItem('sidebar-collapsed') === '1') root.dataset.sidebar = 'collapsed';
     } catch (e) {}
   })();

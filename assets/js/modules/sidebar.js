@@ -3,9 +3,11 @@
 // Keeps the active link in view. Width and collapsed state are restored
 // before paint by the inline script in _includes/head.html.
 
-const DEFAULT_WIDTH = 400; // matches --sidebar-w in _sass/base/_tokens.scss
+// The default width scales with the screen (--sidebar-w in _sass/base/_tokens.scss)
 const MIN_WIDTH = 220;
 const MAX_WIDTH = 560;
+// A dragged width never takes more than this share of the screen
+const MAX_SHARE = 0.32;
 const STEP = 16;
 
 function store(key, value) {
@@ -87,23 +89,26 @@ export function initSidebar() {
 
 function initResizer(resizer, root) {
   const shell = resizer.parentElement;
-  const current = () => parseInt(getComputedStyle(root).getPropertyValue('--sidebar-w'), 10) || DEFAULT_WIDTH;
+  const sidebarEl = shell.querySelector('.sidebar');
+  // The width as drawn (the CSS value can be a clamp() or min() expression)
+  const current = () => Math.round(sidebarEl ? sidebarEl.getBoundingClientRect().width : MIN_WIDTH);
+  const maxWidth = () => Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, Math.floor(window.innerWidth * MAX_SHARE)));
 
   const setWidth = (width, save = true) => {
-    const clamped = Math.round(Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, width)));
-    root.style.setProperty('--sidebar-w', `${clamped}px`);
+    const clamped = Math.round(Math.min(maxWidth(), Math.max(MIN_WIDTH, width)));
+    root.style.setProperty('--sidebar-w', `min(${clamped}px, ${MAX_SHARE * 100}vw)`);
     resizer.setAttribute('aria-valuenow', String(clamped));
     if (save) store('sidebar-width', String(clamped));
   };
 
   const reset = () => {
     root.style.removeProperty('--sidebar-w');
-    resizer.setAttribute('aria-valuenow', String(DEFAULT_WIDTH));
+    resizer.setAttribute('aria-valuenow', String(current()));
     store('sidebar-width', null);
   };
 
   resizer.setAttribute('aria-valuemin', String(MIN_WIDTH));
-  resizer.setAttribute('aria-valuemax', String(MAX_WIDTH));
+  resizer.setAttribute('aria-valuemax', String(maxWidth()));
   resizer.setAttribute('aria-valuenow', String(current()));
 
   resizer.addEventListener('pointerdown', (event) => {
@@ -134,7 +139,7 @@ function initResizer(resizer, root) {
       ArrowLeft: () => setWidth(current() - STEP),
       ArrowRight: () => setWidth(current() + STEP),
       Home: () => setWidth(MIN_WIDTH),
-      End: () => setWidth(MAX_WIDTH),
+      End: () => setWidth(maxWidth()),
     };
     if (!keys[event.key]) return;
     event.preventDefault();

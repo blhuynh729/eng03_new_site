@@ -86,9 +86,12 @@
   font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  text-overflow: ellipsis;
+  line-height: 1.2;
   text-transform: uppercase;
-  white-space: nowrap;
+  // Wraps onto a second line when the logo area is narrow (laptops)
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 
   @include down($bp-sm) {
     display: none;
