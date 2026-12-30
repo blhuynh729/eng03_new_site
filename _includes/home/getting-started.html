@@ -1,6 +1,6 @@
 {%- comment -%} First-time checklist (getting_started) beside useful links (handy_links), both in index.md {%- endcomment -%}
 {%- if page.getting_started or page.handy_links %}
-<section class="home-section getting-started">
+<section class="home-section getting-started{% unless page.getting_started and page.handy_links %} getting-started--single{% endunless %}">
   {%- if page.getting_started %}
   <div>
     <h2>{{ page.getting_started_title | default: "New to Arduino?" }}</h2>
@@ -22,8 +22,13 @@
       {%- for link in page.handy_links %}
       {%- assign external = link.url | slice: 0, 4 %}
       <li>
-        <a href="{% if external == 'http' %}{{ link.url }}{% else %}{{ link.url | relative_url }}{% endif %}">{{ link.title }}</a>
-        {%- if link.note %}<span>{{ link.note }}</span>{% endif %}
+        <a class="link-card" href="{% if external == 'http' %}{{ link.url }}{% else %}{{ link.url | relative_url }}{% endif %}">
+          <span class="link-card__title">{{ link.title }}</span>
+          {%- if link.note %}
+          <span class="link-card__note">{{ link.note }}</span>
+          {%- endif %}
+          <span class="link-card__arrow" aria-hidden="true">{% include icon.html name="arrow-right" %}</span>
+        </a>
       </li>
       {%- endfor %}
     </ul>

@@ -18,6 +18,26 @@
   }
 }
 
+// Sidebar collapsed: the text sections use the full width of the page,
+// lining up with the edges of the "Find a part" cards
+[data-sidebar="collapsed"] .home {
+  .welcome--single,
+  .getting-started--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .how-to > * {
+    max-width: none;
+  }
+
+  // Handy links: four across when there's room, like the category cards
+  @container docs (min-width: 1100px) {
+    .link-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
 // ---------- Sections ----------
 .home-section {
   max-width: var(--home-max);
