@@ -1,6 +1,6 @@
 ---
 title: "DC Motors"
-category: "common-components"
+category: "motors"
 order: 1
 summary: "Spin wheels and fans with a DC motor controlled through an L293D motor driver."
 thumbnail: "images/dc_motor.png"

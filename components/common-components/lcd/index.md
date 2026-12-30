@@ -1,7 +1,7 @@
 ---
 title: "LCD (Liquid Crystal Display)"
-category: "common-components"
-order: 4
+category: "displays-and-relays"
+order: 1
 summary: "Show text, numbers, and sensor readings on a display instead of the Serial Monitor."
 thumbnail: "images/LCD.png"
 keywords: ["LCD", "I2C", "display"]

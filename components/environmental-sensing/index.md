@@ -3,7 +3,7 @@ layout: "group"
 group: "environmental-sensing"
 title: "Environmental Sensing"
 icon: "leaf"
-color: "#10b981"
+color: "#3aa35b"
 order: 2
 keywords: ["environment", "air", "light", "sound", "water", "soil"]
 description: "Sensors that measure conditions in the surrounding environment: air, light, sound, water, and soil."

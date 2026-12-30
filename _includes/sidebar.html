@@ -28,7 +28,6 @@
       {%- assign items = all_components | where: "category", cat.category | sort: "order", "last" %}
       <details class="nav-group" style="--accent: {{ cat.color | default: section.color | default: 'var(--brand)' }}"{% if page.category == cat.category %} open{% endif %}>
         <summary class="nav-group__title">
-          <span class="nav-group__icon">{% include icon.html name=cat.icon %}</span>
           <span class="nav-group__label">{{ cat.title }}</span>
           <span class="nav-group__count">{{ items.size }}</span>
           {% include icon.html name="chevron-right" class="nav-group__chevron" %}

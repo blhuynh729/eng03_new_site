@@ -1,6 +1,6 @@
 ---
 title: "Arduino Setup"
-category: "getting-started"
+category: "software-setup"
 order: 1
 summary: "Install the Arduino IDE, connect your board, and upload your first sketch."
 thumbnail: "images/arduino_uno_r4_wifi.jpg"

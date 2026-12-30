@@ -1,5 +1,18 @@
-{%- comment -%} Previous / next links between components in the same category {%- endcomment -%}
+{%- comment -%}
+  Previous / next links. Pages are taken in sidebar order across the whole
+  section (group): every page of its first category, then the next category,
+  and so on. A category without a group pages through its own pages only.
+{%- endcomment -%}
+{%- assign pager_cat = site.pages | where: "layout", "category" | where: "category", page.category | first -%}
 {%- assign siblings = site.pages | where: "layout", "component" | where: "category", page.category | sort: "order", "last" -%}
+{%- if pager_cat.group -%}
+  {%- assign pager_cats = site.pages | where: "layout", "category" | where: "group", pager_cat.group | sort: "order" -%}
+  {%- assign siblings = "" | split: "" -%}
+  {%- for c in pager_cats -%}
+    {%- assign in_cat = site.pages | where: "layout", "component" | where: "category", c.category | sort: "order", "last" -%}
+    {%- assign siblings = siblings | concat: in_cat -%}
+  {%- endfor -%}
+{%- endif -%}
 {%- assign idx = 0 -%}
 {%- for s in siblings -%}
   {%- if s.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}
@@ -9,7 +22,7 @@
 {%- if idx > 0 -%}{%- assign prev = siblings[prev_i] -%}{%- endif -%}
 {%- assign next = siblings[next_i] -%}
 {%- if prev or next %}
-<nav class="pager" aria-label="More in this category">
+<nav class="pager" aria-label="More in this section">
   {%- if prev %}
   <a class="pager__link pager__link--prev" href="{{ prev.url | relative_url }}">
     <span class="pager__dir">{% include icon.html name="arrow-left" %} Previous</span>

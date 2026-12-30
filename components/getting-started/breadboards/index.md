@@ -1,7 +1,7 @@
 ---
 title: "Breadboards"
-category: "getting-started"
-order: 2
+category: "building-circuits"
+order: 1
 summary: "How breadboard connections work, common wiring patterns, and mistakes to avoid."
 thumbnail: "images/breadboard.png"
 keywords: ["breadboard", "prototyping", "power rails"]

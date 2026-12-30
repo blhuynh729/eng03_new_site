@@ -1,6 +1,6 @@
 ---
 title: "Servo Motors"
-category: "common-components"
+category: "motors"
 order: 3
 summary: "Compact motors that move to an exact angle (positional) or spin at a set speed (continuous rotation)."
 thumbnail: "images/servo_motor.jpg"

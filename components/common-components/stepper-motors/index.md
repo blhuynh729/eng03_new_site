@@ -1,6 +1,6 @@
 ---
 title: "Stepper Motors"
-category: "common-components"
+category: "motors"
 order: 2
 summary: "Motors that rotate in small, precise steps for repeatable positioning."
 thumbnail: "images/stepper_motor.jpg"

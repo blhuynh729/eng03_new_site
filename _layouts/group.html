@@ -11,13 +11,14 @@ layout: docs
   {%- assign n = site.pages | where: "layout", "component" | where: "category", cat.category | size -%}
   {%- assign total = total | plus: n -%}
 {%- endfor -%}
+{%- assign noun = page.item_label | default: 'component' -%}
 <div class="group-page" style="--accent: {{ page.color | default: 'var(--brand)' }}">
   <header class="page-hero">
     {% include breadcrumbs.html %}
     <div class="page-hero__main">
       <span class="page-hero__icon reveal">{% include icon.html name=page.icon %}</span>
       <div class="page-hero__text">
-        <p class="eyebrow reveal" style="--i: 1">{{ cats.size }} categories · {{ total }} components</p>
+        <p class="eyebrow reveal" style="--i: 1">{{ cats.size }} categories · {{ total }} {% if total == 1 %}{{ noun }}{% else %}{{ noun }}s{% endif %}</p>
         <h1 class="page-hero__title reveal" style="--i: 2">{{ page.title }}</h1>
         {%- if page.description %}
         <p class="page-hero__lead reveal" style="--i: 3">{{ page.description }}</p>

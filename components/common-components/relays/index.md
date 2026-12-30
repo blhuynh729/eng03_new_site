@@ -1,7 +1,7 @@
 ---
 title: "Relays"
-category: "common-components"
-order: 5
+category: "displays-and-relays"
+order: 2
 summary: "Safely switch high-voltage circuits on and off with a small control signal."
 thumbnail: "images/relay.png"
 keywords: ["relay", "switch", "high voltage"]
