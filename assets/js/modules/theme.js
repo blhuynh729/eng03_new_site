@@ -1,5 +1,6 @@
 // Light/dark toggle. The saved choice is applied before paint by the inline
-// script in _includes/head.html; this module handles clicks and OS changes.
+// script in _includes/head.html; this module handles clicks. New visitors
+// start in light mode whatever their device is set to.
 const root = document.documentElement;
 const media = window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -35,11 +36,8 @@ function switchInstantly(next) {
 }
 
 export function initTheme() {
-  applyTheme(storedTheme());
-
-  media.addEventListener('change', () => {
-    if (!storedTheme()) applyTheme(null);
-  });
+  // Light by default; a visitor's saved choice wins
+  applyTheme(storedTheme() || 'light');
 
   document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
     button.addEventListener('click', () => {
